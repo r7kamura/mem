@@ -49,6 +49,26 @@ foo.memoized(:bar) #=> 1
 foo.memoized_table #=> { bar: 1 }
 ```
 
+### Arguments
+
+To keep this gem minimal, arguments are not taken into account.
+The result of the first call is returned for all later calls, so use `memoize` only for methods without arguments.
+
+```ruby
+class Calculator
+  include Mem
+
+  def double(number)
+    number * 2
+  end
+  memoize :double
+end
+
+calculator = Calculator.new
+calculator.double(1) #=> 2
+calculator.double(2) #=> 2
+```
+
 ### core ext
 You can `require "mem/core_ext"` to skip `include Mem`,
 while this extends Object class.
